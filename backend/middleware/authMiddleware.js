@@ -26,7 +26,12 @@ export const protect = async (req, res, next) => {
 
     const user = await User.findById(decoded.id);
 
-    if (!user || !user.isActive || user.role !== decoded.role) {
+if (
+  !user ||
+  !user.isActive ||
+  user.role !== decoded.role ||
+  (user.tokenVersion || 0) !== (decoded.tokenVersion || 0)
+) {
       return res.status(401).json({
         success: false,
         message: "Invalid or inactive account"

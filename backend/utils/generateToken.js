@@ -9,7 +9,8 @@ const generateToken = (user) => {
   return jwt.sign(
     {
       id: user._id.toString(),
-      role: user.role
+      role: user.role,
+      tokenVersion: user.tokenVersion || 0
     },
     process.env.JWT_SECRET,
     {

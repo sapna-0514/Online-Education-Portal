@@ -40,6 +40,23 @@ const userSchema = new mongoose.Schema(
     isActive: {
       type: Boolean,
       default: true
+    },
+
+    // Password reset fields
+    resetPasswordToken: {
+      type: String,
+      select: false
+    },
+
+    resetPasswordExpires: {
+      type: Date,
+      select: false
+    },
+
+    // JWT session management
+    tokenVersion: {
+      type: Number,
+      default: 0
     }
   },
   {
